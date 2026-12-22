@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-Última atualização: 17 de outubro de 2026 · Versão 2
+Última atualização: 22 de dezembro de 2026 · Versão 3
 
 Esta Política de Privacidade explica, de forma direta, quais informações o aplicativo **Mobility** ("Mobility", "aplicativo", "nós") trata, por que, com quem e por quanto tempo, e como você controla cada uma delas. Ela segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD).
 
@@ -9,6 +9,7 @@ Esta Política de Privacidade explica, de forma direta, quais informações o ap
 - **Sem cadastro:** não pedimos nome, e-mail, telefone ou documento.
 - **Seus dados ficam no aparelho:** favoritos, recentes, histórico de buscas, widgets e preferências são guardados só no seu celular.
 - **O GPS é processado no aparelho.** A sua localização aproximada só pode ser deduzida pelo nosso servidor em dois casos, ambos acionados por você: no **mapa de pontos** e no **acompanhamento de um ônibus** (seção 2.2).
+- **Avisos de falha nos trilhos são opcionais.** Só se você os ligar, o nosso servidor guarda o código de notificações do aparelho, a cidade e as linhas que você escolheu, até você desligar (seção 2.4).
 - **Estatísticas de uso e anúncios personalizados só com a sua permissão**, e você pode mudar de ideia a qualquer momento em Ajustes.
 - **Não vendemos dados** e não criamos perfis seus. Seus direitos estão na seção 7 e o contato do encarregado, na seção 1.
 
@@ -30,6 +31,7 @@ O Mobility guarda localmente, **apenas no seu aparelho**, e não envia para nós
 - o histórico das últimas buscas;
 - o estado de um acompanhamento em andamento;
 - uma cópia do mapa da rede de trilhos, para consulta sem internet;
+- a escolha sobre os avisos de falha nos trilhos (só enquanto eles estão ligados uma cópia fica também no nosso servidor, seção 2.4);
 - os registros das suas escolhas: a data em que você aceitou os Termos de uso e esta Política, a versão da Política que você já viu, a sua escolha sobre anúncios personalizados (com a data, a versão da Política e se você declarou ter 18 anos ou mais) e a sua escolha sobre as estatísticas de uso (com a data e a versão da Política).
 
 Você pode remover esses dados pelo próprio aplicativo (tocando e segurando um favorito ou recente) ou apagando os dados do aplicativo / desinstalando-o. Como o registro das suas escolhas fica só no aparelho, ao apagá-lo o aplicativo pedirá as escolhas de novo.
@@ -57,11 +59,11 @@ Para mostrar linhas, posições dos ônibus, previsões de chegada e o status da
 - no mapa de pontos, os limites da região exibida na tela (seção 2.2);
 - um código de acesso temporário (válido por 2 horas), igual para todos os aparelhos, que não identifica você.
 
-Como em qualquer conexão pela internet, o servidor também recebe dados técnicos, como o endereço IP, a data e a hora da requisição. O IP é usado apenas por alguns instantes, em memória, para limitar o número de requisições por minuto e proteger o serviço contra abusos. **O servidor não mantém registro de acesso com o seu IP** e não associa as consultas a você.
+Como em qualquer conexão pela internet, o servidor também recebe dados técnicos, como o endereço IP, a data e a hora da requisição. O IP é usado apenas por alguns instantes, em memória, para limitar o número de requisições por minuto e proteger o serviço contra abusos. As conexões passam antes pela rede da **Cloudflare**, que as recebe, também usa o IP para bloquear excessos e as repassa ao nosso servidor (seções 4 e 5). **O nosso servidor não mantém registro de acesso com o seu IP** e não associa as consultas a você.
 
 Para responder mais rápido, o servidor guarda em memória, por até 12 horas, as respostas de buscas de linhas já feitas, sem nenhum vínculo com quem buscou. Os registros técnicos de funcionamento, como avisos de falha das fontes de transporte, não incluem o seu IP, os termos de busca nem a região do mapa, e são apagados em até 30 dias.
 
-### 2.4 Notificações e acompanhamento do ônibus
+### 2.4 Notificações, acompanhamento do ônibus e avisos de falha
 
 Quando você ativa o acompanhamento de uma linha, o Mobility mostra a previsão de chegada na Live Activity (iOS) ou numa notificação (Android) e avisa quando o ônibus estiver chegando. O acompanhamento usa o ponto que estava selecionado no momento em que você o iniciou: o nosso servidor calcula a previsão desse ponto a cada minuto e envia as atualizações ao seu aparelho por notificações push.
 
@@ -72,7 +74,15 @@ Para isso, o aplicativo envia ao servidor apenas:
 
 A sua localização do GPS **não** é enviada, e o aplicativo **não usa a localização em segundo plano**. O servidor usa esses dados **somente** para calcular a previsão e enviar as atualizações daquele acompanhamento. Eles não são usados para publicidade, estatísticas ou qualquer outra finalidade, não são associados ao seu IP e são **apagados** quando o ônibus chega, quando você encerra o acompanhamento ou, no máximo, **2 horas** depois do início, o que ocorrer primeiro.
 
-As notificações push são entregues pela Apple (no iOS) ou pelo Google (no Android), que recebem o código de envio e o conteúdo da notificação (a linha, o ponto e a previsão). **Não usamos notificações para publicidade.** Você pode desligar as notificações do Mobility a qualquer momento nos ajustes do sistema. Sem elas, no iOS a Live Activity continua funcionando, mas você não recebe o aviso de chegada; no Android, o acompanhamento não funciona.
+**Avisos de falha nos trilhos (opcional).** Se você ligar os avisos, na aba Linhas ou em **Ajustes › Notificações**, o Mobility avisa quando uma linha de metrô, trem ou VLT da cidade escolhida tiver falha. Eles ficam desligados até você ligar, e em **Ajustes › Notificações › Linhas que avisam** você escolhe todas as linhas ou só algumas. Para enviá-los, o nosso servidor **guarda no banco de dados** apenas:
+
+- o **código de envio de notificações** do aparelho, o sistema dele (iOS ou Android) e o ambiente de envio da Apple;
+- a **cidade escolhida** e as **linhas de trilhos que você escolheu** (ou a indicação de que são todas);
+- a data em que o aplicativo renovou a inscrição pela última vez.
+
+Esses dados servem somente para enviar os avisos, não são associados ao seu IP, à sua localização ou às suas consultas, e são **apagados** quando você desliga os avisos ou desmarca todas as linhas, quando a Apple ou o Google informa que o código deixou de valer (por exemplo, depois de desinstalar o aplicativo) ou depois de **90 dias** sem abrir o aplicativo.
+
+As notificações push são entregues pela Apple (no iOS) ou pelo Google (no Android), que recebem o código de envio e o conteúdo da notificação (a linha, o ponto e a previsão ou, nos avisos de falha, o status da linha). **Não usamos notificações para publicidade.** Você pode desligar as notificações do Mobility a qualquer momento nos ajustes do sistema. Sem elas, no iOS a Live Activity continua funcionando, mas você não recebe o aviso de chegada; no Android, o acompanhamento não funciona.
 
 ### 2.5 Configuração remota (Firebase)
 
@@ -136,20 +146,22 @@ O Mobility **não envia ao AdMob** a localização do GPS, as linhas e pontos qu
 
 ## 4. Com quem as informações são compartilhadas
 
-- **Fontes de dados de transporte:** a SPTrans (API Olho Vivo e GTFS), o Metrô de São Paulo, a CPTM, a ViaMobilidade, a TIC Trens e a Linha Uni em São Paulo; a Prefeitura do Rio de Janeiro (dados de mobilidade), o MetrôRio e o VLT Carioca no Rio de Janeiro. Quem as consulta é o nosso servidor, não o seu aparelho: a SPTrans recebe apenas os termos de busca e os códigos de linha e de ponto, e as demais fontes não recebem nada relacionado a você. Nenhuma delas recebe a sua localização nem o seu IP.
+- **Fontes de dados de transporte:** a SPTrans (API Olho Vivo e GTFS), o Metrô de São Paulo, a CPTM, a ViaMobilidade, a TIC Trens, a Trivia Trens e a Linha Uni em São Paulo; a Prefeitura do Rio de Janeiro (dados de mobilidade), o MetrôRio e o VLT Carioca no Rio de Janeiro. Quem as consulta é o nosso servidor, não o seu aparelho: a SPTrans recebe apenas os termos de busca e os códigos de linha e de ponto, e as demais fontes não recebem nada relacionado a você. Nenhuma delas recebe a sua localização nem o seu IP.
 - **Google (Firebase Remote Config, App Check, Analytics e Cloud Messaging):** recebe os dados das seções 2.4 a 2.7, diretamente do seu aparelho ou, no caso das notificações push, do nosso servidor. Atua como **operador**, seguindo as nossas instruções e os termos de proteção de dados do Firebase. Política do Firebase: https://firebase.google.com/support/privacy.
 - **Google (AdMob):** recebe os dados da seção 2.8, diretamente do seu aparelho. Na publicidade, o Google atua como **controlador independente**, com responsabilidade própria pelo que faz com esses dados, e pode compartilhá-los com parceiros de publicidade conforme a política dele; no caso de anúncios personalizados, apenas com o seu consentimento. Políticas: https://policies.google.com/privacy e https://policies.google.com/technologies/partner-sites.
 - **Apple (App Attest, DeviceCheck e notificações push):** recebe os dados técnicos da seção 2.6 e, no modo atualizado pelo servidor, o código de envio e o conteúdo das notificações (seção 2.4). Segue a política de privacidade da Apple.
 - **Provedores de mapas (Apple Maps no iOS e Google Maps no Android):** exibem o mapa dentro do aplicativo, recebem a área do mapa exibida e dados técnicos do aparelho, e seguem as próprias políticas de privacidade.
-- **Provedores de infraestrutura:** a Oracle (Oracle Cloud), que hospeda o nosso servidor em Vinhedo (SP), e o Supabase, que guarda o banco de dados do transporte público (sem dados de usuários) em São Paulo. Os dois atuam sob as nossas instruções e mantêm esses dados no Brasil.
+- **Provedores de infraestrutura:** a Oracle (Oracle Cloud), que hospeda o nosso servidor em Vinhedo (SP), e o Supabase, que guarda em São Paulo o banco de dados do transporte público e, se você ligar os avisos de falha, os dados deles descritos na seção 2.4. Os dois atuam sob as nossas instruções e mantêm esses dados no Brasil.
+- **Cloudflare:** recebe as conexões do aplicativo e as repassa ao nosso servidor. Por ela passam o IP e o conteúdo das consultas da seção 2.3 e das inscrições da seção 2.4. Atua sob as nossas instruções, para entregar e proteger o serviço. Política: https://www.cloudflare.com/privacypolicy/.
 - **Provedor de e-mail:** se você nos escrever, a mensagem passa pelo provedor do nosso e-mail (Yahoo).
 - **Autoridades:** quando houver obrigação legal ou ordem judicial.
 
 ## 5. Transferência internacional
 
-O nosso servidor e o banco de dados ficam **no Brasil** (seção 4). O Google, a Apple e o provedor do nosso e-mail tratam dados em servidores fora do Brasil, principalmente nos Estados Unidos:
+O nosso servidor e o banco de dados ficam **no Brasil** (seção 4). As conexões passam pela rede da Cloudflare, que é mundial. A Cloudflare, o Google, a Apple e o provedor do nosso e-mail podem tratar dados em servidores fora do Brasil, principalmente nos Estados Unidos:
 
-- **Configuração remota, verificação de segurança e entrega de notificações (Google e Apple):** a transferência é necessária para prestar o serviço que você pediu, já que sem ela o aplicativo não encontra nem acessa o servidor e as atualizações do acompanhamento não chegam ao aparelho (art. 33, IX, da LGPD).
+- **Conexão com o nosso servidor (Cloudflare):** a transferência é necessária para prestar o serviço que você pediu, já que as consultas do aplicativo chegam ao servidor por essa rede (art. 33, IX, da LGPD).
+- **Configuração remota, verificação de segurança e entrega de notificações (Google e Apple):** a transferência é necessária para prestar o serviço que você pediu, já que sem ela o aplicativo não encontra nem acessa o servidor e as atualizações do acompanhamento e os avisos de falha não chegam ao aparelho (art. 33, IX, da LGPD).
 - **Estatísticas de uso e anúncios personalizados:** só com o seu consentimento específico, dado nas telas de escolha, que informam esse envio (art. 33, VIII).
 - **Anúncios genéricos e mapas:** o Google e a Apple coletam esses dados diretamente pelo SDK, como controladores independentes, sob as próprias políticas e garantias.
 - **E-mail:** se você nos escrever, a mensagem é tratada pelo provedor do nosso e-mail, a seu pedido.
@@ -160,7 +172,7 @@ Você pode pedir mais informações sobre essas transferências pelo e-mail do e
 
 Tratamos as informações com base em:
 
-- **execução do serviço** que você solicitou (art. 7º, V): uso da localização no aparelho, consultas de linhas, pontos, previsões e mapa, acompanhamento de um ônibus (inclusive as notificações enviadas pelo servidor) e dados guardados no aparelho;
+- **execução do serviço** que você solicitou (art. 7º, V): uso da localização no aparelho, consultas de linhas, pontos, previsões e mapa, acompanhamento de um ônibus (inclusive as notificações enviadas pelo servidor), avisos de falha nos trilhos que você ligar e dados guardados no aparelho;
 - **consentimento** (art. 7º, I): estatísticas de uso e uso do identificador de publicidade para anúncios personalizados;
 - **legítimo interesse** (art. 7º, IX, e art. 10): verificação de segurança (App Check), configuração remota, exibição de anúncios genéricos que mantêm o aplicativo gratuito e proteção do servidor contra abusos, sempre limitados ao mínimo necessário e sem criar perfis seus;
 - **cumprimento de obrigação legal e exercício regular de direitos** (art. 7º, II e VI): atendimento e guarda dos pedidos que você nos enviar.
@@ -187,6 +199,7 @@ Como o Mobility não tem cadastro e o servidor não guarda quem fez cada consult
 - **Estatísticas de uso:** ligue ou desligue em **Ajustes › Privacidade › Estatísticas de uso**.
 - **Anúncios personalizados:** no Android, ligue ou desligue em **Ajustes › Privacidade › Anúncios personalizados**. No iPhone, permita ou negue o rastreamento nos Ajustes do iPhone (Privacidade e Segurança › Rastreamento); o atalho fica em **Ajustes › Privacidade › Rastreamento para anúncios**. Quem está em regiões onde o Google exige um formulário próprio de consentimento (como a União Europeia) encontra em Ajustes o atalho "Opções de privacidade do Google".
 - **Acompanhamento:** encerre-o no aplicativo; os dados do modo atualizado pelo servidor são apagados em seguida.
+- **Avisos de falha nos trilhos:** mude as linhas em **Ajustes › Notificações › Linhas que avisam** ou desligue em **Ajustes › Notificações › Falhas nos trilhos**; o código do aparelho é apagado do servidor em seguida (sem internet, na próxima vez que o aplicativo se conectar).
 - **Localização e notificações:** revogue nos ajustes do sistema.
 - **Dados no aparelho:** remova pelo aplicativo ou apague os dados do aplicativo / desinstale-o.
 - **Dados tratados pelo Google para anúncios:** consulte e gerencie em https://myadcenter.google.com.
@@ -198,6 +211,7 @@ Para os demais pedidos, escreva para **destny.miguel@gmail.com**. Responderemos 
 - **Dados no aparelho:** ficam lá até você removê-los ou desinstalar o aplicativo.
 - **Servidor:** o IP fica em memória por, no máximo, 1 minuto; os limites do mapa não são guardados; as respostas de buscas ficam em cache por até 12 horas, sem vínculo com você; os registros técnicos de funcionamento são apagados em até 30 dias.
 - **Acompanhamento atualizado pelo servidor:** o código de envio de notificações e os códigos da linha e do ponto são apagados quando o ônibus chega, quando você encerra o acompanhamento ou em até 2 horas do início.
+- **Avisos de falha nos trilhos (se ligados):** o código de envio de notificações, a cidade e as linhas escolhidas ficam no servidor até você desligar os avisos ou desmarcar todas as linhas, até o código deixar de valer ou por 90 dias sem abrir o aplicativo.
 - **Estatísticas de uso (se permitidas):** os dados de cada instalação ficam no Google Analytics por 2 meses e depois são apagados; os relatórios agregados, que não identificam ninguém, podem ser mantidos.
 - **Configuração remota, verificação de segurança e notificações push:** seguem os prazos do Google e da Apple; o identificador de instalação deixa de ser usado ao desinstalar o aplicativo.
 - **Anúncios:** seguem os prazos da política do Google.
@@ -231,5 +245,6 @@ Dúvidas sobre esta Política ou sobre os seus dados: **destny.miguel@gmail.com*
 
 Histórico de versões:
 
+- Versão 3 (22 de dezembro de 2026): avisos opcionais de falha nos trilhos por notificações push, com o código de envio, a cidade e as linhas escolhidas guardados no servidor enquanto estiverem ligados; Cloudflare entre os provedores; Trivia Trens entre as fontes de dados.
 - Versão 2 (17 de outubro de 2026): estatísticas de uso só com consentimento; regra de idade para anúncios personalizados; acompanhamento atualizado pelo servidor por notificações push, sem localização em segundo plano; verificação de segurança (App Check); correção da retenção no servidor; papel de cada empresa; transferência internacional; usuários fora do Brasil.
 - Versão 1 (17 de outubro de 2026): estatísticas de uso (Google Analytics for Firebase) e detalhamento do mapa de pontos.

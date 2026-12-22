@@ -37,8 +37,8 @@ export function Privacidade() {
                 <p className="mt-6 max-w-[500px] text-[18px] font-light leading-relaxed text-[#34413A]">
                   O GPS é usado no próprio aparelho para achar o ponto mais perto e acompanhar a chegada. Só o mapa de
                   pontos e o acompanhamento pelo servidor enviam uma área ou um ponto, nunca as coordenadas. Sem conta,
-                  sem perfil. Estatísticas de uso e anúncios personalizados só se você permitir, e dá para mudar em
-                  Ajustes a qualquer momento.
+                  sem perfil. Avisos de falha nos trilhos, estatísticas de uso e anúncios personalizados só se você
+                  permitir, e dá para mudar em Ajustes a qualquer momento.
                 </p>
                 <Link
                   to="/privacidade"
